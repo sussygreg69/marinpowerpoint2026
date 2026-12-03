@@ -1,10 +1,10 @@
 :root {
-    --bg: #f3efe3;
+    --bg: #0a0f0a;
     --fg: #2b2a24;
-    --dim: #8a8570;
+    --dim: #0a0f0a;
     --acc: #b4531a;
     --ok: #2f7d3a;
-    --line: #cfc8b0;
+    --line: #0a0f0a;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -185,9 +185,9 @@ label.btn {
 
 body {
     min-height: 100vh;
-    background: #d9e7ee;
-    color: #273640;
-    font: 16px/1.65 Georgia, "Times New Roman", serif;
+    background: #0a0f0a;
+    color: #5f8a5f;
+    font: 16px/1.65 "Courier New", monospace;
 }
 
 .page {
@@ -195,20 +195,20 @@ body {
     max-width: none;
     margin: 34px auto;
     padding: 28px 42px 38px;
-    border: 1px solid #a9c0c9;
-    border-left: 5px double #66859b;
-    background: #f2f7f8;
-    box-shadow: 2px 3px 0 #b6cbd2;
+    border: 1px solid #c1b59d;
+    border-left: 5px double #a85e50;
+    background: #faf6ea;
+    box-shadow: 2px 3px 0 #c9bea8;
 }
 
 .back-link {
-    color: #426c84;
+    color: #7d473c;
     font: 13px Arial, sans-serif;
 }
 
 .page h1 {
     margin: 18px 0 8px;
-    color: #30495a;
+    color: #44392c;
     font: bold 31px/1.2 Georgia, "Times New Roman", serif;
 }
 
@@ -220,24 +220,24 @@ body {
 .post-card {
     margin: 17px 0 27px;
     padding: 9px 0;
-    border-top: 1px dotted #9fb6bf;
-    border-bottom: 1px dotted #9fb6bf;
+    border-top: 1px dotted #b6a98f;
+    border-bottom: 1px dotted #b6a98f;
 }
 
 .post-card .foot {
-    color: #687b83;
+    color: #796e5d;
     font: 12px/1.6 Arial, sans-serif;
 }
 
 .page a {
-    color: #426c84;
+    color: #874c3e;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
 }
 
 .page a:visited {
-    color: #675f83;
+    color: #70566f;
 }
 
 .discussion {
@@ -250,17 +250,17 @@ body {
     justify-content: space-between;
     gap: 12px;
     padding-bottom: 7px;
-    border-bottom: 2px solid #6f8d9b;
+    border-bottom: 2px solid #8a7760;
 }
 
 .discussion-heading h2 {
     margin: 0;
-    color: #30495a;
+    color: #44392c;
     font: bold 23px Georgia, "Times New Roman", serif;
 }
 
 .discussion-heading span {
-    color: #687b83;
+    color: #796e5d;
     font: 12px Arial, sans-serif;
 }
 
@@ -270,7 +270,7 @@ body {
     gap: 14px;
     margin: 0;
     padding: 18px 0 15px;
-    border-bottom: 1px dotted #9fb6bf;
+    border-bottom: 1px dotted #b6a98f;
 }
 
 .avatar {
@@ -281,20 +281,20 @@ body {
     align-items: center;
     justify-content: center;
     margin-top: 2px;
-    border: 1px solid #9bb3bc;
-    background: #e0ecef;
-    color: #476b7c;
+    border: 1px solid #a99a7c;
+    background: #eee5d2;
+    color: #765442;
     font: bold 12px Georgia, "Times New Roman", serif;
 }
 
 .a2 {
-    background: #e2eaf0;
-    color: #4a6374;
+    background: #e7e1d1;
+    color: #525c48;
 }
 
 .a3 {
-    background: #e5e5ee;
-    color: #625e7b;
+    background: #eee1dc;
+    color: #80545d;
 }
 
 .comment-main {
@@ -310,20 +310,20 @@ body {
 }
 
 .name {
-    color: #344c5a;
+    color: #40382d;
     font-size: 15px;
     font-weight: bold;
 }
 
 .handle,
 .time {
-    color: #71838a;
-    font: 11px Arial, sans-serif;
+    color: #827866;
+    font: 11px "Courier New", ui-monospace, monospace;
 }
 
 .comment-text {
     margin: 5px 0 8px;
-    color: #273640;
+    color: #5f8a5f;
     font-size: 15px;
 }
 
@@ -342,19 +342,14 @@ body {
     padding: 0;
     border: 0;
     background: transparent;
-    color: #526f7c;
-    font: 12px Arial, sans-serif;
+    color: #805247;
+    font: 12px "Courier New", ui-monospace, monospace;
     cursor: pointer;
 }
 
 .page .action:hover {
-    color: #30495a;
+    color: #4b3029;
     text-decoration: underline;
-}
-
-.page .action:disabled {
-    opacity: 0.6;
-    cursor: wait;
 }
 
 .page .action svg {
@@ -365,21 +360,11 @@ body {
 .reply {
     margin: 13px 0 0 14px;
     padding: 1px 0 1px 13px;
-    border-left: 1px solid #9fb6bf;
+    border-left: 1px solid #b6a98f;
 }
 
 .reply .comment-text {
     margin-bottom: 0;
-}
-
-.like-status {
-    margin: 12px 0 0;
-    color: #526f7c;
-    font: 12px/1.5 Arial, sans-serif;
-}
-
-.like-status:empty {
-    display: none;
 }
 
 @media (max-width: 560px) {
