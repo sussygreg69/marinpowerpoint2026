@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messenger</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px 12px;
+    background:
+        radial-gradient(ellipse at top, #ffffff 0%, #dceafa 45%, #9bb9dc 100%);
+    font-family: Tahoma, Arial, sans-serif;
+    color: #333;
+}
+
+.window {
+    width: 100%;
+    max-width: 760px;
+    margin: 20px auto;
+    border: 1px solid #4779a8;
+    border-radius: 9px 9px 4px 4px;
+    overflow: hidden;
+    background: #eaf3fc;
+    box-shadow: 0 12px 35px #234b743d;
+}
+
+.titlebar {
+    padding: 10px 13px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    background: linear-gradient(#69b7ed, #287ac0 55%, #155a9d);
+    text-shadow: 0 1px 2px #174b80;
+    display: flex;
+    justify-content: space-between;
+}
+
+.window-controls a {
+    color: white;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: normal;
+    display: inline-block;
+    padding: 0 5px;
+}
+
+.window-controls a:hover {
+    background: #d9534f;
+    border-radius: 3px;
+}
+
+.toolbar {
+    padding: 12px 15px;
+    background: linear-gradient(#f9fcff, #dceafa);
+    border-bottom: 1px solid #aac5df;
+}
+
+.logo {
+    color: #1264a7;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #75b92d;
+}
+
+.subtitle {
+    color: #657f98;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.profile {
+    padding: 13px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: #e4f0fb;
+    border-bottom: 1px solid #c1d5e8;
+}
+
+.avatar {
+    width: 43px;
+    height: 43px;
+    border: 2px solid white;
+    border-radius: 5px;
+    background: linear-gradient(135deg,#a8d7f4,#4387c3);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    box-shadow: 0 1px 4px #56758a66;
+    flex-shrink: 0;
+}
+
+.profile-name {
+    font-size: 14px;
+    font-weight: bold;
+    color: #245c91;
+}
+
+.status {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #68816b;
+}
+
+.main {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    min-height: 430px;
+}
+
+.sidebar {
+    padding: 15px 10px;
+    background: linear-gradient(#f3f8fd,#dceafa);
+    border-right: 1px solid #bfd2e4;
+}
+
+.sidebar-title {
+    color: #52799e;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 5px 5px 12px;
+}
+
+.contact {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 9px 6px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: #333;
+}
+
+.contact:hover,
+.contact.active {
+    background: #d3e9fa;
+    border-color: #9dc5e6;
+}
+
+.contact-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(#fff,#c8e1f6);
+    border: 1px solid #b2cce2;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.contact-name {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.contact-status {
+    color: #84939f;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.chat-area {
+    padding: 17px;
+    background: #f7fbff;
+    min-width: 0;
+}
+
+.welcome {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #7190aa;
+    gap: 12px;
+    padding: 15px;
+}
+
+.welcome-icon {
+    font-size: 45px;
+}
+
+.welcome strong {
+    color: #326b9e;
+    font-size: 17px;
+}
+
+.welcome p {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.conversation {
+    display: none;
+}
+
+.conversation.visible {
+    display: block;
+}
+
+.chat-heading {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #d5e3ef;
+    margin-bottom: 15px;
+}
+
+.chat-heading strong {
+    color: #28699e;
+    font-size: 15px;
+}
+
+.chat-heading small {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+    color: #8194a5;
+}
+
+.chat-messages {
+    min-height: 270px;
+    max-height: 390px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 5px 2px 15px;
+}
+
+.chat-message {
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.chat-message .name {
+    color: #2874b1;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.chat-message.mine .name {
+    color: #60932d;
+}
+
+.chat-message .bubble {
+    display: inline-block;
+    max-width: 95%;
+    background: #e8f2fb;
+    border: 1px solid #c9ddec;
+    border-radius: 3px 9px 9px 9px;
+    padding: 8px 10px;
+    overflow-wrap: anywhere;
+}
+
+.chat-message.mine .bubble {
+    background: #edf6df;
+    border-color: #d2e3b8;
+    border-radius: 9px 3px 9px 9px;
+}
+
+.chat-time {
+    color: #a0a9b1;
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+.chat-footer {
+    border-top: 1px solid #d5e3ef;
+    padding-top: 12px;
+    color: #96a4b0;
+    font-size: 10px;
+}
+
+.bottom {
+    padding: 9px 13px;
+    font-size: 10px;
+    color: #6684a0;
+    background: linear-gradient(#e9f3fc,#d0e2f2);
+    border-top: 1px solid #bdd1e3;
+    text-align: center;
+}
+
+@media(max-width: 520px) {
+    body { padding: 8px 5px; }
+    .window { margin: 8px auto; }
+    .main { grid-template-columns: 105px minmax(0,1fr); }
+    .sidebar { padding: 10px 5px; }
+    .contact { gap: 5px; padding: 8px 3px; }
+    .contact-avatar { width: 25px; height: 25px; font-size: 14px; }
+    .contact-name { font-size: 10px; overflow-wrap: anywhere; }
+    .contact-status { font-size: 9px; }
+    .chat-area { padding: 12px 9px; }
+    .chat-message { font-size: 11px; }
+    .chat-messages { min-height: 300px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="window">
+
+   <div class="titlebar">
+    <span>Messenger</span>
+    <span class="window-controls">
+        <a href="./index.html" aria-label="Back to homepage">×</a>
+    </span>
+</div>
+
+    <div class="toolbar">
+        <div class="logo">messenger<span> ✦</span></div>
+<div class="subtitle">your old conversations, saved forever.</div>
+    </div>
+
+    <div class="profile">
+        <div class="avatar">😎</div>
+        <div>
+            <div class="profile-name">Gregor</div>
+            <div class="status">● Online · currently doing absolutely nothing</div>
+        </div>
+    </div>
+
+    <div class="main">
+
+        <aside class="sidebar">
+            <div class="sidebar-title">CONTACTS</div>
+
+            <button class="contact" onclick="openChat(0,this)">
+                <div class="contact-avatar">🐸</div>
+                <div>
+                    <div class="contact-name">Karl</div>
+                    <div class="contact-status">Online</div>
+                </div>
+            </button>
+
+            <button class="contact" onclick="openChat(1,this)">
+                <div class="contact-avatar">💅</div>
+                <div>
+                    <div class="contact-name">Marta</div>
+                    <div class="contact-status">Busy</div>
+                </div>
+            </button>
+
+            <button class="contact" onclick="openChat(2,this)">
+                <div class="contact-avatar">🧌</div>
+                <div>
+                    <div class="contact-name">Rasmus</div>
+                    <div class="contact-status">Online</div>
+                </div>
+            </button>
+        </aside>
+
+        <main class="chat-area">
+
+            <div class="welcome" id="welcome">
+                <div class="welcome-icon">💬</div>
+                <strong>Welcome to Messenger!</strong>
+                <p>Select a contact to view your old conversations.</p>
+                <p>Last login: probably 2009.</p>
+                <p>♪ Currently playing: your favourite ringtone ♪</p>
+            </div>
+
+            <section class="conversation" id="conversation">
+                <div class="chat-heading">
+                    <strong id="chat-title"></strong>
+                    <small id="chat-details"></small>
+                </div>
+
+                <div class="chat-messages" id="chat-messages"></div>
+
+                <div class="chat-footer">
+                    Conversation history · Messages saved
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <div class="bottom">
+         PERSONAL MESSAGES · CONVERSATION HISTORY · 2026
+    </div>
+
+</div>
+
+<script>
+const messages = [
+    {
+        title: "Karl",
+        details: "Conversation with Karl · 12.10.2026",
+        chat: [
+            ["Karl", "ma nägin just meest kes kõndis prismas ringi ja ütles iga toote kohta 'those who know'", false],
+            ["Gregor", "😭😭😭", true],
+            ["Karl", "ta hoidis kahte õuna", false],
+            ["Gregor", "JASON TWO APPLES REFERENCE", true],
+            ["Karl", "TA ÜTLES 67 JA LAHKUS", false],
+            ["Gregor", "bro is NOT coming back from that", true],
+            ["Karl", "tal oli rohkem aura't kui meil kõigil kokku", false]
+        ]
+    },
+    {
+        title: "Marta",
+        details: "Conversation with Marta · 18.10.2026",
+        chat: [
+            ["Marta", "ma tahan avada firma", false],
+            ["Gregor", "mis firma", true],
+            ["Marta", "müüme vett aga ainult inimestele kellel on janu", false],
+            ["Gregor", "revolutsiooniline", true],
+            ["Marta", "firma nimi on Microsoft 364", false],
+            ["Gregor", "miks 364", true],
+            ["Marta", "üks päev on puudu sest me ei tööta pühapäeviti", false],
+            ["Gregor", "sa oled päriselt kõige hullem inimene keda ma tean", true]
+        ]
+    },
+    {
+        title: "Rasmus",
+        details: "Conversation with Rasmus · 04.12.2026",
+        chat: [
+            ["Rasmus", "kuule mul on üks väga oluline küsimus", false],
+            ["Gregor", "kui see on jälle mingi brainrot siis ei", true],
+            ["Rasmus", "kas sa mäletad mu ID-kaardi PIN1", false],
+            ["Gregor", "miks ma peaksin seda teadma 💀", true],
+            ["Rasmus", "okei rahu ma mõtlen meie mõistatuse PIN-i", false],
+            ["Gregor", "aaa no ütle siis normaalselt", true],
+            ["Rasmus", "see oli 2846 vist", false],
+            ["Gregor", "VIST????", true],
+            ["Rasmus", "jah ma ei ole just selle projekti einstein", false],
+            ["Rasmus", "igatahes ära seda päris ID-kaardil proovi HAHAHA", false],
+            ["Gregor", "ma blokeerin su", true]
+        ]
+    }
+];
+
+function openChat(index, button) {
+    document.querySelectorAll(".contact").forEach(el => {
+        el.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const data = messages[index];
+
+    document.getElementById("welcome").style.display = "none";
+
+    document.getElementById("conversation").classList.add("visible");
+    document.getElementById("chat-title").textContent = data.title;
+    document.getElementById("chat-details").textContent = data.details;
+
+    const chat = document.getElementById("chat-messages");
+    chat.innerHTML = "";
+
+    data.chat.forEach(item => {
+        const message = document.createElement("div");
+        message.className = "chat-message" + (item[2] ? " mine" : "");
+
+        const name = document.createElement("div");
+        name.className = "name";
+        name.textContent = item[0];
+
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        bubble.textContent = item[1];
+
+        message.appendChild(name);
+        message.appendChild(bubble);
+        chat.appendChild(message);
+    });
+
+    chat.scrollTop = 0;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Võta ühendust!</title>
+	
+</head>
+<body>
+	<main>
+		<p class="eyebrow">Võta ühendust!</p>
+		<h1>Saada sõnum</h1>
+		<p class="intro">Kas sul on küsimus või idee? Jäta oma e-posti aadress ja sõnum, ja saan sulle vastata.</p>
+		<form id="contact-form">
+			<div class="field">
+				<label for="email">Sinu e-post</label>
+				<input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+				<p class="hint">See on koht, kuhu vastus saadetakse.</p>
+			</div>
+			<div class="field">
+				<label for="message">Sinu sõnum</label>
+				<textarea id="message" name="message" placeholder="Write your message here…" required></textarea>
+			</div>
+			<button type="submit">Saada sõnum</button>
+			<div id="confirmation" role="status" aria-live="polite"></div>
+		</form>
+	</main>
+	
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+
+<script>
+    // Your EmailJS details
+    const SERVICE_ID = "service_z41cf3s";
+    const TEMPLATE_ID = "template_on6fst4";
+    const PUBLIC_KEY = "Paqa_GDNz8FDJT5ah";
+
+    emailjs.init({
+        publicKey: PUBLIC_KEY
+    });
+
+    const form = document.getElementById("contact-form");
+    const confirmation = document.getElementById("confirmation");
+    const button = form.querySelector('button[type="submit"]');
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        button.disabled = true;
+        button.textContent = "Sending...";
+        confirmation.classList.remove("visible");
+
+        try {
+            // Sends the message to you.
+            // EmailJS also sends the linked auto-reply.
+            await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form);
+
+            confirmation.textContent =
+                "Sõnum saadetud! Vaata oma postkasti automaatvastust.";
+
+            confirmation.classList.add("visible");
+            form.reset();
+
+        } catch (error) {
+            console.error("EmailJS error:", error);
+
+            confirmation.textContent =
+                "Saatmine ebaõnnestus. Palun proovi uuesti.";
+
+            confirmation.classList.add("visible");
+
+        } finally {
+            button.disabled = false;
+            button.textContent = "Send message";
+        }
+    });
+</script>
+
+</body>
+</html>
