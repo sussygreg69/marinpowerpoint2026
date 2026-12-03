@@ -1,68 +1,82 @@
 <!DOCTYPE html>
 <html lang="et">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>2026 Taastamisterminal</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main>
-      <div class="bar">
-        <span>C:\2026\TAASTAMINE</span><span id="mode">…</span>
-      </div>
-      <h1>FAILIDE TAASTAMISTERMINAL</h1>
-      <div style="color: var(--dim)">
-        Lahenda krüpteeritud failid. Igaüks paljastab ühe märgi. Kõigi ekraanid
-        uuenevad koos.
-      </div>
 
-      <div class="vault" id="vault"></div>
-      <div id="list"></div>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gregor 2026 - blogi</title>
+</head>
 
-      <div class="card" id="codeBox">
-        <div class="tag">TRESOOR</div>
-        Sisesta 5-märgiline kood, et viimane fail avada.
-        <input
-          type="text"
-          id="code"
-          maxlength="5"
-          placeholder="_ _ _ _ _"
-          autocomplete="off"
-          autocapitalize="characters"
-        />
-        <button id="codeBtn">AVA</button>
-        <div class="err" id="codeErr"></div>
-      </div>
+<body>
+    <div id="wrap">
 
-      <div class="final hide" id="final">
-        <h2>FAIL TAASTATUD</h2>
-        <div id="finalText"></div>
-        <label class="btn" for="cam">📷 TEE PILT</label>
-        <input
-          type="file"
-          id="cam"
-          accept="image/*"
-          capture="user"
-          class="hide"
-        />
-        <div class="err" id="camErr"></div>
-        <div class="gallery" id="gallery"></div>
-      </div>
+        <div id="head">
+            <h1><a href="index.html">Gregor 2026</a></h1>
+            <h5>märkmeid, pilte ja muud, mis aasta jooksul kogunes</h5>
+        </div>
 
-      <div class="small">
-        <span id="status"></span>
-        <button class="ghost hide" id="reset">lähtesta</button>
-      </div>
-    </main>
+        <div id="nav">
+            <a href="index.html">Avaleht</a>
+            <a href="galerii.html">Galerii</a>
+            <a href="kruptimine.html">Krüptimistööriist</a>
+        </div>
 
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-    <script src="firebase-config.js"></script>
-    <script src="config.js"></script>
-    <script src="app.js"></script>
-  </body>
+        <div id="cols">
+            <div id="main">
+
+                <div class="post">
+                    <div class="date">neljapäev, 5. detsember 2026</div>
+                    <h2><a href="#">Krüpteeritud mälupulk</a></h2>
+                    <p>Tegin enda jaoks ühe mälupulga, kus on selle aasta mälestused. Naljakal kombel osad neist on krüpteeritud ja ise ma neid lahti ei oska teha.</p>
+                    <div class="foot">Postitas: autor kell 18:14 · <a href="#">3 kommentaari</a>, <a href="#">2026</a></div>
+                </div>
+
+                <div class="post">
+                    <div class="date">teisipäev, 1. detsember 2026</div>
+                    <h2><a href="galerii.html">Kõik pildid ühes kohas</a></h2>
+                    <p>Panin kõik aasta jooksul kogunenud pildid ühte galeriisse. Mõni on päris hägune ja mõni on vales
+                        kohas. Kui sa midagi imelikku märkad, siis ära pane tähele, et ma sellest rääkisin.</p>
+                    <div class="foot">Postitas: autor kell 21:40 · <a href="#">1 kommentaar</a> · Sildid: <a
+                            href="#">pildid</a></div>
+                </div>
+
+                <div class="post">
+                    <div class="date">pühapäev, 29. november 2026</div>
+                    <h2><a href="kruptimine.html">Tööriist, mida ma ise kirjutasin</a></h2>
+                    <p>Sain lõpuks aru, kuidas koodid töötavad, ja tegin endale väikese tööriista. See ei ole midagi
+                        erilist, aga sellega saab numbreid tähtedeks ja teksti tagurpidi pöörata. Katsetage julgelt.</p>
+                    <div class="foot">Postitas: autor kell 12:05 · <a href="#">0 kommentaari</a></div>
+                </div>
+
+            </div>
+
+            <div id="side">
+                <div class="box">
+                    <h3>Minust</h3>
+                    <p>Tere! See on minu isiklik blogi, kuhu ma aeg-ajalt midagi kirjutan. Kommentaarid on teretulnud.
+                    </p>
+                </div>
+
+                
+
+                <div class="box">
+                    <h3>Lingid</h3>
+                    <ul>
+                        <li><a href="galerii.html">Galerii</a></li>
+                        <li><a href="kruptimine.html">Krüptimistööriist</a></li>
+                        <li><a href="kommentaarid.html">Taastamine</a></li>
+                    </ul>
+                </div>
+
+                <div class="box">
+                    <h3>Külastajaid</h3>
+                    <span class="counter">000319</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="bottom" id="kontakt">Gregor 2026 &copy; 2026 · Viimati uuendatud 5. detsembril</div>
+    </div>
+</body>
+
 </html>
