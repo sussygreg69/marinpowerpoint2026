@@ -1,10 +1,11 @@
 :root {
     --bg: #0a0f0a;
     --fg: #2b2a24;
-    --dim: #0a0f0a;
+    --dim: #5f8a5f;
     --acc: #b4531a;
     --ok: #2f7d3a;
-    --line: #0a0f0a;
+    --line: #5f8a5f;
+    --link: #ffb347;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -19,6 +20,7 @@
         --acc: #ffb347;
         --ok: #5dff7a;
         --line: #1f3a1f;
+        --link: #ffb347;
         color-scheme: dark
     }
 }
@@ -187,7 +189,7 @@ body {
     min-height: 100vh;
     background: #0a0f0a;
     color: #5f8a5f;
-    font: 16px/1.65 "Courier New", monospace;
+    font: 16px/1.65 "Courier New", ui-monospace, monospace;
 }
 
 .page {
@@ -195,7 +197,7 @@ body {
     max-width: none;
     margin: 34px auto;
     padding: 28px 42px 38px;
-    border: 1px solid #c1b59d;
+    border: 1px solid #5f8a5f;
     border-left: 5px double #a85e50;
     background: #faf6ea;
     box-shadow: 2px 3px 0 #c9bea8;
@@ -209,7 +211,7 @@ body {
 .page h1 {
     margin: 18px 0 8px;
     color: #44392c;
-    font: bold 31px/1.2 Georgia, "Times New Roman", serif;
+    font: bold 31px/1.2 "Courier New", ui-monospace, monospace;
 }
 
 .intro {
@@ -256,12 +258,12 @@ body {
 .discussion-heading h2 {
     margin: 0;
     color: #44392c;
-    font: bold 23px Georgia, "Times New Roman", serif;
+    font: bold 23px "Courier New", ui-monospace, monospace;
 }
 
 .discussion-heading span {
     color: #796e5d;
-    font: 12px Arial, sans-serif;
+    font: 12px "Courier New", ui-monospace, monospace;
 }
 
 .comment {
@@ -284,7 +286,7 @@ body {
     border: 1px solid #a99a7c;
     background: #eee5d2;
     color: #765442;
-    font: bold 12px Georgia, "Times New Roman", serif;
+    font: bold 12px "Courier New", ui-monospace, monospace;
 }
 
 .a2 {
