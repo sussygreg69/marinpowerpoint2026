@@ -182,3 +182,218 @@ label.btn {
     border: 1px solid var(--line);
     width: auto
 }
+
+body {
+    min-height: 100vh;
+    background: #d9e7ee;
+    color: #273640;
+    font: 16px/1.65 Georgia, "Times New Roman", serif;
+}
+
+.page {
+    width: min(740px, calc(100% - 32px));
+    max-width: none;
+    margin: 34px auto;
+    padding: 28px 42px 38px;
+    border: 1px solid #a9c0c9;
+    border-left: 5px double #66859b;
+    background: #f2f7f8;
+    box-shadow: 2px 3px 0 #b6cbd2;
+}
+
+.back-link {
+    color: #426c84;
+    font: 13px Arial, sans-serif;
+}
+
+.page h1 {
+    margin: 18px 0 8px;
+    color: #30495a;
+    font: bold 31px/1.2 Georgia, "Times New Roman", serif;
+}
+
+.intro {
+    margin: 10px 0 14px;
+    font-size: 17px;
+}
+
+.post-card {
+    margin: 17px 0 27px;
+    padding: 9px 0;
+    border-top: 1px dotted #9fb6bf;
+    border-bottom: 1px dotted #9fb6bf;
+}
+
+.post-card .foot {
+    color: #687b83;
+    font: 12px/1.6 Arial, sans-serif;
+}
+
+.page a {
+    color: #426c84;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.page a:visited {
+    color: #675f83;
+}
+
+.discussion {
+    margin-top: 25px;
+}
+
+.discussion-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 7px;
+    border-bottom: 2px solid #6f8d9b;
+}
+
+.discussion-heading h2 {
+    margin: 0;
+    color: #30495a;
+    font: bold 23px Georgia, "Times New Roman", serif;
+}
+
+.discussion-heading span {
+    color: #687b83;
+    font: 12px Arial, sans-serif;
+}
+
+.comment {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 0;
+    padding: 18px 0 15px;
+    border-bottom: 1px dotted #9fb6bf;
+}
+
+.avatar {
+    display: flex;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    border: 1px solid #9bb3bc;
+    background: #e0ecef;
+    color: #476b7c;
+    font: bold 12px Georgia, "Times New Roman", serif;
+}
+
+.a2 {
+    background: #e2eaf0;
+    color: #4a6374;
+}
+
+.a3 {
+    background: #e5e5ee;
+    color: #625e7b;
+}
+
+.comment-main {
+    min-width: 0;
+    flex: 1;
+}
+
+.comment-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+}
+
+.name {
+    color: #344c5a;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.handle,
+.time {
+    color: #71838a;
+    font: 11px Arial, sans-serif;
+}
+
+.comment-text {
+    margin: 5px 0 8px;
+    color: #273640;
+    font-size: 15px;
+}
+
+.comment-actions {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+}
+
+.page .action {
+    display: inline-flex;
+    width: auto;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #526f7c;
+    font: 12px Arial, sans-serif;
+    cursor: pointer;
+}
+
+.page .action:hover {
+    color: #30495a;
+    text-decoration: underline;
+}
+
+.page .action:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.page .action svg {
+    width: 14px;
+    height: 14px;
+}
+
+.reply {
+    margin: 13px 0 0 14px;
+    padding: 1px 0 1px 13px;
+    border-left: 1px solid #9fb6bf;
+}
+
+.reply .comment-text {
+    margin-bottom: 0;
+}
+
+.like-status {
+    margin: 12px 0 0;
+    color: #526f7c;
+    font: 12px/1.5 Arial, sans-serif;
+}
+
+.like-status:empty {
+    display: none;
+}
+
+@media (max-width: 560px) {
+    .page {
+        width: calc(100% - 16px);
+        margin: 8px auto;
+        padding: 22px 18px 28px;
+    }
+
+    .page h1 {
+        font-size: 26px;
+    }
+
+    .comment {
+        gap: 10px;
+    }
+}

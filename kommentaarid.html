@@ -3,9 +3,9 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#f6f7fb">
+	<meta name="theme-color" content="#d9e7ee">
 	<title>Kommentaarid · Postitused</title>
-	
+	<link rel="stylesheet" href="style.css">
 </head>
 <body>
 	<main class="page">
@@ -19,13 +19,17 @@
            </div>
 
 		<section class="discussion" aria-labelledby="discussion-title">
-			
+			<div class="discussion-heading">
+				<h2 id="discussion-title">Külalisteraamat</h2>
+				<span>3 kommentaari</span>
+			</div>
 			<div class="comment-list" id="comment-list">
 				<article class="comment">
+					<div class="avatar a1" aria-hidden="true">MK</div>
 					<div class="comment-main">
 						<div class="comment-top"><span class="name">Marta Kask</span><span class="handle">@martake</span><span class="time">· 18 min tagasi</span></div>
 						<p class="comment-text">See on nii hea meeldetuletus! Jätsin telefoni esikusse ja tegin hommikul tiiru ümber kvartali. Tulin tagasi palju selgema peaga.</p>
-						<div class="comment-actions"><button class="action like-button" type="button" aria-label="Meeldib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.7c0 4.1-8.8 10-8.8 10s-8.8-5.9-8.8-10a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z"/></svg><span>12</span></button><button class="action reply-button" type="button">Vasta</button></div>
+						<div class="comment-actions"><button class="action like-button" type="button" aria-label="Meeldib" data-comment-id="marta-kask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.7c0 4.1-8.8 10-8.8 10s-8.8-5.9-8.8-10a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z"/></svg><span data-like-count data-base-count="12">12</span></button><button class="action reply-button" type="button">Vasta</button></div>
 						<div class="reply"><div class="comment-top"><span class="name">Rasmus Tamm</span><span class="handle">@rasmus.t</span><span class="time">· 11 min tagasi</span></div><p class="comment-text">Marta, sama siin! Vahel piisabki ainult sellest, et hommikul natuke päevavalgust saada.</p></div>
 					</div>
 				</article>
@@ -33,21 +37,26 @@
 					<div class="avatar a2" aria-hidden="true">JT</div>
 					<div class="comment-main">
 						<div class="comment-top"><span class="name">Joonas Teder</span><span class="handle">@joonast</span><span class="time">· 46 min tagasi</span></div>
-						<p class="comment-text">404 tähendab vist seda, et lehte pole olemas? Imelik, miks siis üldse nii palju linke siia pandud on. Keegi võiks need ära parandada. <a href="./404.html">404.html</a></p>
-						<div class="comment-actions"><button class="action like-button" type="button" aria-label="Meeldib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.7c0 4.1-8.8 10-8.8 10s-8.8-5.9-8.8-10a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z"/></svg><span>8</span></button><button class="action reply-button" type="button">Vasta</button></div>
+						<p class="comment-text">404 tähendab vist seda, et lehte pole olemas? Imelik, miks siis üldse nii palju linke siia pandud on. Keegi võiks need ära parandada. <a href="404.html">404.html</a></p>
+						<div class="comment-actions"><button class="action like-button" type="button" aria-label="Meeldib" data-comment-id="joonas-teder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.7c0 4.1-8.8 10-8.8 10s-8.8-5.9-8.8-10a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z"/></svg><span data-like-count data-base-count="8">8</span></button><button class="action reply-button" type="button">Vasta</button></div>
 					</div>
 				</article>
 				<article class="comment">
 					<div class="avatar a3" aria-hidden="true">SL</div>
 					<div class="comment-main">
 						<div class="comment-top"><span class="name">Sandra Laan</span><span class="handle">@sandralaan</span><span class="time">· 1 h tagasi</span></div>
-						<p class="comment-text">Proovin igal hommikul kirja panna ühe asja, mida ootan. Mõni päev on see kohv, mõni päev sõbra kõne — aga aitab fookuse paika saada.</p>
-						<div class="comment-actions"><button class="action like-button" type="button" aria-label="Meeldib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.7c0 4.1-8.8 10-8.8 10s-8.8-5.9-8.8-10a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z"/></svg><span>6</span></button><button class="action reply-button" type="button">Vasta</button></div>
+						<p class="comment-text">Proovin igal hommikul kirja panna ühe asja, mida ootan. Mõni päev on see kohv, mõni päev sõbra kõne — aga aitab fookuse paika saada. Saadan sulle ühe voice messagei.</p>
+						<div class="comment-actions"><button class="action like-button" type="button" aria-label="Meeldib" data-comment-id="sandra-laan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.7c0 4.1-8.8 10-8.8 10s-8.8-5.9-8.8-10a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z"/></svg><span data-like-count data-base-count="6">6</span></button><button class="action reply-button" type="button">Vasta</button></div>
 					</div>
 				</article>
 			</div>
+			<p class="like-status" id="like-status" role="status" aria-live="polite"></p>
 		
 		</section>
 	</main>
+	<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+	<script src="firebase-config.js"></script>
+	<script src="comment-likes.js"></script>
 </body>
 </html>
