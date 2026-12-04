@@ -1,22 +1,25 @@
-
 const CODE = PUZZLES.map(p => p.digit).join("").toUpperCase();
 const norm = s => s.trim().toLowerCase().replace(/\s+/g, "");
 let solved = {}, opened = false, db = null, photos = [];
 const $ = id => document.getElementById(id);
+const isOpen = i => i === 0 || !!solved[i - 1];
+const allSolved = () => PUZZLES.every((_, i) => solved[i]);
 
 function render() {
   $("vault").innerHTML = PUZZLES.map((p, i) => `<div class="slot ${solved[i] ? "on" : ""}">${solved[i] ? p.digit : "_"}</div>`).join("");
   $("list").innerHTML = "";
   PUZZLES.forEach((p, i) => {
+    const open = isOpen(i) || !!solved[i];
     const d = document.createElement("div"); d.className = "card" + (solved[i] ? " done" : "");
-    const t = document.createElement("div"); t.className = "tag"; t.textContent = (solved[i] ? "TAASTATUD · " : "KRÜPTEERITUD · ") + p.title;
-    const q = document.createElement("div"); q.textContent = p.prompt;
+    if (!open) d.style.opacity = ".5";
+    const t = document.createElement("div"); t.className = "tag"; t.textContent = (solved[i] ? "TAASTATUD · " : open ? "KRÜPTEERITUD · " : "LUKUS · ") + p.title;
+    const q = document.createElement("div"); q.style.whiteSpace = "pre-line"; q.textContent = open ? p.prompt : "Taasta eelmine fail esmalt.";
     d.append(t, q);
-    if (!solved[i]) {
+    if (!solved[i] && open) {
       const inp = document.createElement("input"); inp.type = "text"; inp.placeholder = "parool"; inp.autocomplete = "off";
       const b = document.createElement("button"); b.textContent = "DEKRÜPTI";
       const e = document.createElement("div"); e.className = "err";
-      b.onclick = () => { if (norm(inp.value) === norm(p.answer)) { e.textContent = ""; mark("p" + i, i) } else { e.textContent = "JUURDEPÄÄS KEELATUD"; inp.value = "" } };
+      b.onclick = () => { if (!isOpen(i)) { e.textContent = "TAASTA ENNE EELMINE FAIL"; return } if (p.answer.split("|").map(norm).includes(norm(inp.value))) { e.textContent = ""; mark("p" + i, i) } else { e.textContent = "JUURDEPÄÄS KEELATUD"; inp.value = "" } };
       d.append(inp, b, e);
     }
     $("list").append(d);
@@ -37,6 +40,7 @@ function mark(key, i) {
   if (db) { db.doc("vault/" + key).set({ done: true }).catch(() => { $("status").textContent = "ei sünkrooni, ainult kohalik" }) }
 }
 $("codeBtn").onclick = () => {
+  if (!allSolved()) { $("codeErr").textContent = "TAASTA ENNE KÕIK FAILID"; return }
   if ($("code").value.trim().toUpperCase() === CODE) { $("codeErr").textContent = ""; mark("final") }
   else { $("codeErr").textContent = "VALE KOOD"; $("code").value = "" }
 };
