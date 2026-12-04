@@ -7,6 +7,25 @@
     <title>Gregor 2026 - blogi</title>
 </head>
 
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(async()=>{
+  const el=document.querySelector(".counter");
+  try{
+    firebase.initializeApp(FIREBASE_CONFIG);
+    const ref=firebase.firestore().doc("counter/visits");
+    if(!sessionStorage.getItem("counted")){
+      await ref.set({n:firebase.firestore.FieldValue.increment(1)},{merge:true});
+      sessionStorage.setItem("counted","1");
+    }
+    const snap=await ref.get();
+    el.textContent=String(snap.exists?snap.data().n:0).padStart(6,"0");
+  }catch(e){}
+})();
+</script>
+
 <body>
     <div id="wrap">
 
