@@ -7,7 +7,7 @@
     <title>Gregor 2026 - blogi</title>
 </head>
 
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script>
@@ -22,7 +22,7 @@
     }
     const snap=await ref.get();
     el.textContent=String(snap.exists?snap.data().n:0).padStart(6,"0");
-  }catch(e){}
+  }catch(e){console.error("COUNTER:",e)}
 })();
 </script>
 
